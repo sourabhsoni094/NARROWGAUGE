@@ -18,6 +18,8 @@ export const BRAND_INFO = {
     stars: 4.1,
   },
   hours: {
+    open: '11:00',
+    close: '22:45',
     display: '11:00 AM – 10:45 PM',
     details: 'Monday to Sunday (Open 7 Days)',
   },
@@ -35,7 +37,7 @@ export const BRAND_INFO = {
     landmark: 'Opposite Badminton Court',
     city: 'Sheopur, Madhya Pradesh',
     phone: '+91 93004 21131',
-    whatsapp: '+91 93004 21131',
+    whatsapp: '919300421131',
     email: 'contact@narrowgaugehospitality.com',
     hours: '11:00 AM – 10:45 PM',
     restaurantHours: 'Daily: 11:00 AM – 10:45 PM',
@@ -617,77 +619,44 @@ export const WHY_NARROW_GAUGE = [
   }
 ];
 
+// Stock photos for now, so titles stay general and never claim to show our own food or events.
 export const GALLERY_ITEMS: GalleryItem[] = [
+  { id: 'g-1', title: 'North Indian curries', category: 'Restaurant', experienceTag: 'Narrow Gauge Restaurant', imageUrl: '/photos/paneer-butter-masala.webp', aspect: 'square', caption: '' },
+  { id: 'g-2', title: 'Hakka noodles', category: 'Restaurant', experienceTag: 'Narrow Gauge Restaurant', imageUrl: '/photos/noodles.webp', aspect: 'square', caption: '' },
+  { id: 'g-3', title: 'Thick shakes', category: 'Uknow Café', experienceTag: 'Uknow Café', imageUrl: '/photos/oreo-shake.webp', aspect: 'square', caption: '' },
+  { id: 'g-4', title: 'Thali', category: 'Restaurant', experienceTag: 'Narrow Gauge Restaurant', imageUrl: '/photos/thali.webp', aspect: 'square', caption: '' },
+  { id: 'g-5', title: 'Buffet service', category: 'NG Catters', experienceTag: 'NG Catters', imageUrl: '/photos/buffet.webp', aspect: 'square', caption: '' },
+  { id: 'g-6', title: 'Café time', category: 'Uknow Café', experienceTag: 'Uknow Café', imageUrl: '/photos/cafe-room.webp', aspect: 'square', caption: '' },
+  { id: 'g-7', title: 'Paneer tikka', category: 'Restaurant', experienceTag: 'Narrow Gauge Restaurant', imageUrl: '/photos/paneer-tikka.webp', aspect: 'square', caption: '' },
+  { id: 'g-8', title: 'Event tables', category: 'NG Catters', experienceTag: 'NG Catters', imageUrl: '/photos/event-table.webp', aspect: 'square', caption: '' },
+];
+
+export const CAFE_BITES: MenuItem[] = [
   {
-    id: 'g-1',
-    title: 'Signature Curries & Breads',
-    category: 'Restaurant',
-    experienceTag: 'Narrow Gauge Restaurant',
-    imageUrl: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&q=80',
-    aspect: 'wide',
-    caption: 'Thoughtful plating and rich North Indian flavours made for hearty family dining.'
+    id: 'cb-1',
+    name: 'Farmhouse Cheesy Pizza',
+    description: 'Thin crisp base topped with melted mozzarella, sweet corn, bell peppers and herbs.',
+    category: 'bites',
+    dietary: 'veg',
+    experience: 'cafe',
+    price: '₹240',
   },
   {
-    id: 'g-2',
-    title: 'Celebration Banquet Arrangement',
-    category: 'NG Catters',
-    experienceTag: 'NG Catters',
-    imageUrl: 'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=900&q=80',
-    aspect: 'tall',
-    caption: 'Bespoke wedding and celebration table settings orchestrated by NG Catters.'
+    id: 'cb-2',
+    name: 'Grilled Cheese Sandwich',
+    description: 'Crisp buttered artisanal bread stuffed with cheese and seasoned herbs.',
+    category: 'bites',
+    dietary: 'veg',
+    experience: 'cafe',
+    price: '₹120',
   },
   {
-    id: 'g-3',
-    title: 'Handcrafted Shakes & Cold Coffee',
-    category: 'Uknow Café',
-    experienceTag: 'Uknow Café',
-    imageUrl: 'https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=900&q=80',
-    aspect: 'square',
-    caption: 'Rich Kitkat, Oreo and Mango thickshakes blended fresh to beat the heat.'
+    id: 'cb-3',
+    name: 'Peri-Peri French Fries',
+    description: 'Crispy fried potato batons tossed in zesty peri-peri masala.',
+    category: 'bites',
+    dietary: 'veg',
+    experience: 'cafe',
+    price: '₹100',
   },
-  {
-    id: 'g-4',
-    title: 'Warm Table Ambience in Sheopur',
-    category: 'Restaurant',
-    experienceTag: 'Narrow Gauge Restaurant',
-    imageUrl: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80',
-    aspect: 'wide',
-    caption: 'Sophisticated dining room lighting designed for unhurried dinners opposite Badminton Court.'
-  },
-  {
-    id: 'g-5',
-    title: 'Outdoor Live Catering Setup',
-    category: 'NG Catters',
-    experienceTag: 'NG Catters',
-    imageUrl: 'https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=1200&q=80',
-    aspect: 'wide',
-    caption: 'Professional buffet presentation ensuring food stays fresh, warm, and inviting.'
-  },
-  {
-    id: 'g-6',
-    title: 'Refreshing Mojitos & Coolers',
-    category: 'Uknow Café',
-    experienceTag: 'Uknow Café',
-    imageUrl: 'https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=900&q=80',
-    aspect: 'tall',
-    caption: 'Chilled Blue Curacao, Virgin Mojitos, and Green Mint coolers served with crushed ice.'
-  },
-  {
-    id: 'g-7',
-    title: 'Tandoor & Flame Spiced Appetizers',
-    category: 'Restaurant',
-    experienceTag: 'Narrow Gauge Restaurant',
-    imageUrl: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=900&q=80',
-    aspect: 'square',
-    caption: 'Sizzling starters prepared fresh with aromatic spices and house mint dips.'
-  },
-  {
-    id: 'g-8',
-    title: 'Relaxed Evening Conversations',
-    category: 'Uknow Café',
-    experienceTag: 'Uknow Café',
-    imageUrl: 'https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1200&q=80',
-    aspect: 'wide',
-    caption: 'Comfortable seating and warm lighting at Uknow Café for evening unwinding.'
-  }
 ];

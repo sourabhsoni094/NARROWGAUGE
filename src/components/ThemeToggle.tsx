@@ -1,60 +1,20 @@
 import React from 'react';
-import { Sun, Moon } from 'lucide-react';
+import { Moon, Sun } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 
-interface ThemeToggleProps {
-  className?: string;
-  showLabel?: boolean;
-}
-
-export const ThemeToggle: React.FC<ThemeToggleProps> = ({
-  className = '',
-  showLabel = false,
-}) => {
+export const ThemeToggle: React.FC = () => {
   const { theme, toggleTheme } = useTheme();
-  const isDark = theme === 'dark';
-
+  const label = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+  const Icon = theme === 'dark' ? Sun : Moon;
   return (
     <button
-      onClick={toggleTheme}
       type="button"
-      className={`relative inline-flex items-center justify-center gap-2 min-h-[40px] px-3 py-1.5 border transition-colors focus:outline-none cursor-pointer ${
-        isDark
-          ? 'bg-neutral-900 border-white/10 text-neutral-200 hover:border-white/30'
-          : 'bg-white border-neutral-300 text-neutral-800 hover:border-black/40'
-      } ${className}`}
-      title={isDark ? 'Switch to Day Mode' : 'Switch to Dark Mode'}
-      aria-label={isDark ? 'Switch to Day Mode' : 'Switch to Dark Mode'}
+      onClick={toggleTheme}
+      aria-label={label}
+      title={label}
+      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full hover:bg-sunk"
     >
-      {/* Icon with smooth rotate/scale transition */}
-      <div className="relative w-4 h-4 flex items-center justify-center">
-        <Sun
-          className={`w-3.5 h-3.5 text-amber-500 absolute transition-all duration-400 transform ${
-            isDark
-              ? 'opacity-0 rotate-90 scale-50 pointer-events-none'
-              : 'opacity-100 rotate-0 scale-100'
-          }`}
-        />
-        <Moon
-          className={`w-3.5 h-3.5 text-accent-champagne absolute transition-all duration-400 transform ${
-            isDark
-              ? 'opacity-100 rotate-0 scale-100'
-              : 'opacity-0 -rotate-90 scale-50 pointer-events-none'
-          }`}
-        />
-      </div>
-
-      {/* Optional Label */}
-      <span className="text-[11px] font-mono uppercase tracking-wider select-none font-medium">
-        {isDark ? 'Night' : 'Day'}
-      </span>
-
-      {/* Status indicator dot */}
-      <span
-        className={`w-1.5 h-1.5 rounded-full transition-colors ${
-          isDark ? 'bg-accent-champagne' : 'bg-amber-600'
-        }`}
-      />
+      <Icon className="h-5 w-5" />
     </button>
   );
 };

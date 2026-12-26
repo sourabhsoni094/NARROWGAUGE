@@ -17,8 +17,8 @@ Narrow Gauge operates three distinct culinary and event experiences under one un
 | **Google Maps** | [maps.app.goo.gl/8xw5Zs2vndMi1Dbq5](https://maps.app.goo.gl/8xw5Zs2vndMi1Dbq5) |
 | **Google Rating** | ⭐ **4.1 / 5.0** (364+ verified customer reviews) |
 | **Operating Hours** | **11:00 AM – 10:45 PM** Daily (Monday – Sunday) |
-| **Direct Phone** | [+91 97534 84848](tel:+919753484848) |
-| **WhatsApp Desk** | [+91 97534 84848](https://wa.me/919753484848) |
+| **Direct Phone** | [+91 93004 21131](tel:+919300421131) |
+| **WhatsApp Desk** | [+91 93004 21131](https://wa.me/919300421131) |
 | **Email** | [contact@narrowgaugehospitality.com](mailto:contact@narrowgaugehospitality.com) |
 
 ---
@@ -48,99 +48,42 @@ The website uses hash-based client-side routing with browser history synchroniza
 
 ---
 
-## 🎨 Design System & Theme Engine
+## 🎨 Design
 
-The application features a complete dual-theme design system engineered for high visual comfort in any lighting condition:
+- Warm cream, deep red and mustard, with teal for Uknow Café. Light mode is the default and visitors can switch to dark.
+- Every colour is a CSS variable in `src/index.css`. Change it there and all pages follow.
+- Headings use Bricolage Grotesque and text uses Plus Jakarta Sans.
+- Railway touches: the track line between sections and ticket-shaped price tags.
 
-### Dark Mode (Default)
-- **Primary Canvas:** `#0B0B0B` (Obsidian Deep Black)
-- **Surface Elevation:** `#121212` / `#161616` with `rgba(255,255,255,0.08)` borders
-- **Primary Typography:** `#F5F2EA` (Warm Alabaster)
-- **Accent Palette:** Warm Champagne Gold (`#D4AF37` / `#D99B59`)
-- **Visual Direction:** Cinematic, elegant, atmospheric dining aesthetics
+### Replacing the stock photos
 
-### Day (Light) Mode
-- **Primary Canvas:** `#FAF7F2` (Warm Linen / Frosted Ivory)
-- **Surface Elevation:** `#FFFFFF` cards with stone hairline borders (`#E2D9CC`)
-- **Primary Typography:** `#141210` (High-contrast Espresso Charcoal)
-- **Accent Palette:** Deep Rich Bronze (`#8C571E`), Warm Terracotta (`#B24F10`), Antique Gold (`#8A6008`)
-- **Visual Direction:** Clean, radiant, high-contrast readability without dark fog or glare
+Photos live in `public/photos`. Save your own picture over the same file name (WebP, about 1200px wide) and it appears everywhere that photo is used. To give another menu item a photo, add its id to `DISH_PHOTOS` in `src/data/photos.ts`.
 
-### Theme Architecture
-- Managed through React Context (`ThemeContext`) with `localStorage` persistence.
-- Pre-hydration script in `index.html` prevents Flash of Unstyled Content (FOUC).
-- Animated Sun / Moon switcher accessible on both desktop headers and mobile drawers.
+### Bookings
 
----
-
-## ♿ Accessibility & Mobile Ergonomics (WCAG 2.1 AA)
-
-- **Keyboard Navigation:** All cards, interactive services, and image gallery items are focusable with visible focus rings (`focus-visible:ring-2 focus-visible:ring-accent-champagne`) and support `Enter` / `Space` keyboard activation.
-- **Dialog & Modal Standards:** Modals include `role="dialog"`, `aria-modal="true"`, `aria-labelledby`, full label-to-input associations (`<label htmlFor="...">`), background body scroll locking, and `Escape` key dismiss listeners.
-- **Sticky Mobile Action Bar:** On small screens (`< sm`), a fixed bottom bar gives one-tap access to **Call**, **WhatsApp**, **Google Maps Directions**, and **View Menu** with >= 48px touch targets.
-- **Touch Target Compliance:** Minimum 44x44px touch targets across menu buttons, theme toggles, and modal controls.
-- **Print / PDF Export:** Dedicated `@media print` stylesheet formats the restaurant menu cleanly for printing or saving as a PDF without extraneous web navigation or buttons.
+All forms open WhatsApp with the details filled in. The number is `contact.whatsapp` in `src/data/brandData.ts` (digits only, with country code).
 
 ---
 
 ## 🛠️ Tech Stack & Dependencies
 
-- **Frontend Library:** [React 18](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/)
+- **Frontend Library:** [React 19](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/)
 - **Build Tool:** [Vite](https://vitejs.dev/)
 - **Styling:** [Tailwind CSS](https://tailwindcss.com/) with custom font families and color tokens
 - **Icons:** [Lucide React](https://lucide.dev/) + custom vector SVG components
-- **Typography:** Serif editorial headers paired with clean sans-serif body and monospace metadata tags
 
 ---
 
 ## 📁 Project Structure
 
 ```text
-resto/
-├── public/
-│   └── logos/
-│       ├── narrow-gauge-train.jpg  # Official restaurant toy train signboard logo
-│       └── ng-caterers.jpg         # Official NG Catters locomotive emblem logo
-├── src/
-│   ├── components/
-│   │   ├── BrandStory.tsx          # Brand story snippet with editorial imagery
-│   │   ├── ContactSection.tsx      # Contact section with Google Maps embed
-│   │   ├── Footer.tsx              # Universal footer with Instagram directory & links
-│   │   ├── Hero.tsx                # Hero banner with value proposition & social proof
-│   │   ├── InstagramIcon.tsx       # Shared official Instagram SVG icon
-│   │   ├── Introduction.tsx        # Hospitable philosophy and kitchen principles
-│   │   ├── LightboxModal.tsx       # Fullscreen photo viewer modal
-│   │   ├── Logos.tsx               # Authentic logos for all 3 brand services
-│   │   ├── MenuModal.tsx           # Quick menu modal view
-│   │   ├── MobileActionBar.tsx     # Sticky 4-button mobile bottom action bar
-│   │   ├── Navbar.tsx              # Unified 6-item responsive navigation bar
-│   │   ├── PhotoGallery.tsx        # Accessible editorial photo gallery
-│   │   ├── RatingBadge.tsx         # Google review badge & location notification bar
-│   │   ├── ReservationModal.tsx    # Table & wedding catering inquiry modal dialog
-│   │   ├── ThemeToggle.tsx         # Sun/Moon light & dark mode toggle switch
-│   │   ├── Toast.tsx               # Interactive feedback notification toast
-│   │   └── WhyNarrowGauge.tsx      # Feature columns highlighting brand versatility
-│   ├── context/
-│   │   └── ThemeContext.tsx        # Global Day/Night theme provider
-│   ├── data/
-│   │   └── brandData.ts            # Official menu data, pricing, hours, and business info
-│   ├── pages/
-│   │   ├── AboutPage.tsx           # Dedicated About & Railway Heritage page (#/about)
-│   │   ├── CafePage.tsx            # Dedicated Uknow Café page (#/cafe)
-│   │   ├── CateringPage.tsx        # Dedicated NG Catters catering page (#/catering)
-│   │   ├── ContactPage.tsx         # Dedicated Contact & Maps page (#/contact)
-│   │   ├── HomePage.tsx            # Main parent brand landing portal (#/)
-│   │   └── RestaurantPage.tsx      # Dedicated Restaurant & Menu page (#/restaurant)
-│   ├── types/
-│   │   └── index.ts                # TypeScript interface definitions
-│   ├── App.tsx                     # Main application router and modal state orchestrator
-│   ├── index.css                   # Global styling, theme overrides, and print rules
-│   └── main.tsx                    # React DOM root entry point with ThemeProvider
-├── index.html                      # HTML template with pre-hydration theme script
-├── package.json                    # Project configuration and dependencies
-├── tailwind.config.js              # Tailwind custom colors, fonts, and animations
-├── tsconfig.json                   # TypeScript compiler configuration
-└── vite.config.ts                  # Vite bundler configuration
+public/logos, public/photos   Images
+src/App.tsx                   Page switching, booking dialog, photo viewer
+src/pages/                    One file per page
+src/components/               Shared pieces (Navbar, Footer, BookingForm, MenuList, ui)
+src/data/brandData.ts         Menu, prices, hours, phone, address
+src/data/photos.ts            Which photo goes where
+src/utils/                    WhatsApp links, opening hours, routes
 ```
 
 ---

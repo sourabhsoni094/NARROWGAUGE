@@ -89,7 +89,7 @@ export const CateringSection: React.FC<CateringSectionProps> = ({ onSuccessToast
           </div>
 
           <div className="mb-6">
-            <NGCattersLogo showImage={true} />
+            <NGCattersLogo />
           </div>
 
           <h2 className="font-serif text-4xl sm:text-6xl text-[#F5F2EA] font-normal tracking-tight mb-4">
