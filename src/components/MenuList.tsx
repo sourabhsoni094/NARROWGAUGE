@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react';
 import { Search } from 'lucide-react';
 import { DISH_PHOTOS } from '../data/photos';
 import { MenuItem } from '../types';
+import { QuantityButton } from './QuantityButton';
 import { VegMark } from './ui';
 
 export interface MenuGroup {
@@ -10,14 +11,17 @@ export interface MenuGroup {
 }
 
 const Row: React.FC<{ item: MenuItem }> = ({ item }) => (
-  <li className="flex gap-4 rounded-3xl border border-line bg-surface p-4">
-    <div className="min-w-0 flex-1">
+  <li className="flex gap-4 reveal rounded-3xl border border-line bg-surface p-4">
+    <div className="flex min-w-0 flex-1 flex-col">
       <h3 className="flex items-start gap-2 text-lg leading-snug">
         {item.dietary === 'veg' && <VegMark />}
         {item.name}
       </h3>
       <p className="mb-3 mt-1 text-muted">{item.description}</p>
-      <span className="ticket">{item.price}</span>
+      <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-2">
+        <span className="ticket">{item.price}</span>
+        <QuantityButton item={item} />
+      </div>
     </div>
     {DISH_PHOTOS[item.id] && (
       <img
@@ -55,8 +59,8 @@ export const MenuList: React.FC<{ items: MenuItem[]; groups: MenuGroup[] }> = ({
   };
 
   return (
-    <div ref={top} className="scroll-mt-16">
-      <div className="no-print sticky top-16 z-20 -mx-5 border-b border-line bg-canvas px-5 py-3 sm:-mx-8 sm:px-8">
+    <div ref={top} className="scroll-mt-[4.5rem]">
+      <div className="no-print sticky top-[4.5rem] z-20 -mx-5 border-b border-line bg-canvas px-5 py-3 sm:-mx-8 sm:px-8">
         <div className="flex flex-col gap-3 lg:flex-row-reverse lg:items-center lg:justify-between">
           <label className="relative block lg:w-64">
             <span className="sr-only">Search the menu</span>
@@ -78,7 +82,7 @@ export const MenuList: React.FC<{ items: MenuItem[]; groups: MenuGroup[] }> = ({
                   type="button"
                   aria-pressed={selected}
                   onClick={() => choose(group.id)}
-                  className={`min-h-[44px] shrink-0 rounded-full px-4 font-semibold transition-colors ${
+                  className={`min-h-[44px] shrink-0 rounded-full px-4 font-semibold transition active:scale-95 ${
                     selected ? 'bg-brand text-white' : 'bg-sunk hover:bg-line'
                   }`}
                 >

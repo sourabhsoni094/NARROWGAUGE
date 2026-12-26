@@ -1,8 +1,10 @@
 import React from 'react';
 import { ArrowRight, MapPin, Phone } from 'lucide-react';
+import { DishPicker } from '../components/DishPicker';
 import { Hero } from '../components/Hero';
 import { NarrowGaugeRestaurantLogo, NGCattersLogo, UknowCafeLogo } from '../components/Logos';
 import { PhotoGallery } from '../components/PhotoGallery';
+import { QuantityButton } from '../components/QuantityButton';
 import { externalLink, OpenStatus, SectionHeading, telHref, TrackLine, VegMark } from '../components/ui';
 import { ALL_MENU_ITEMS, BRAND_INFO } from '../data/brandData';
 import { DISH_PHOTOS, FEATURED_DISH_IDS, PHOTOS } from '../data/photos';
@@ -60,19 +62,24 @@ export const HomePage: React.FC<HomePageProps> = ({ onBook, onOpenPhoto }) => (
       </div>
       <ul className="no-scrollbar mx-auto flex max-w-6xl snap-x scroll-px-5 gap-4 overflow-x-auto px-5 pb-2 sm:scroll-px-8 sm:px-8 lg:grid lg:grid-cols-3">
         {featured.map((item) => (
-          <li key={item.id} className="card w-[78%] max-w-xs shrink-0 snap-start overflow-hidden lg:w-auto lg:max-w-none">
+          <li key={item.id} className="card flex w-[72%] max-w-xs shrink-0 flex-col snap-start overflow-hidden lg:w-auto lg:max-w-none">
             <img src={DISH_PHOTOS[item.id]} alt="" loading="lazy" className="aspect-[4/3] w-full object-cover" />
-            <div className="flex items-start justify-between gap-3 p-5">
+            <div className="flex flex-1 flex-col justify-between gap-4 p-5">
               <h3 className="flex items-start gap-2 text-lg leading-snug">
                 <VegMark />
                 {item.name}
               </h3>
-              <span className="ticket">{item.price}</span>
+              <div className="flex items-center justify-between gap-3">
+                <span className="ticket">{item.price}</span>
+                <QuantityButton item={item} />
+              </div>
             </div>
           </li>
         ))}
       </ul>
     </section>
+
+    <DishPicker />
 
     <section className="wrap py-14 sm:py-20">
       <SectionHeading title="Restaurant, café and catering" />
@@ -81,7 +88,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onBook, onOpenPhoto }) => (
           <a
             key={page}
             href={hrefFor(page)}
-            className={`card group flex flex-col overflow-hidden transition-shadow hover:shadow-xl ${
+            className={`reveal card group flex flex-col overflow-hidden transition-shadow hover:shadow-xl ${
               page === 'cafe' ? 'theme-cafe' : ''
             }`}
           >
@@ -106,8 +113,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onBook, onOpenPhoto }) => (
       </div>
     </section>
 
-    <section className="bg-brand py-14 text-white sm:py-20">
-      <div className="wrap max-w-3xl text-center">
+    <section className="bg-[#2B1B14] py-14 text-white sm:py-20">
+      <div className="reveal wrap max-w-3xl text-center">
         <h2 className="text-3xl sm:text-4xl">Named after Sheopur’s little railway</h2>
         <p className="mx-auto mt-4 max-w-2xl text-lg text-white/90">
           For decades the narrow-gauge train connected Sheopur and brought people together. We try to do the same with
@@ -129,7 +136,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onBook, onOpenPhoto }) => (
     </section>
 
     <section className="wrap grid gap-5 md:grid-cols-2">
-      <div className="card p-6 sm:p-10">
+      <div className="reveal card p-6 sm:p-10">
         <p className="font-display text-6xl font-extrabold">
           {BRAND_INFO.rating.score}
           <span className="text-2xl text-muted"> / 5</span>
@@ -139,7 +146,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onBook, onOpenPhoto }) => (
           Read the reviews
         </a>
       </div>
-      <div className="card p-6 sm:p-10">
+      <div className="reveal card p-6 sm:p-10">
         <OpenStatus />
         <h2 className="mt-2 text-2xl">Opposite Badminton Court, Shivpuri Road</h2>
         <p className="mt-1 text-muted">Sheopur, Madhya Pradesh · {BRAND_INFO.hours.display}, every day</p>

@@ -65,6 +65,8 @@
     *::before,
     *::after {
       animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      animation-delay: 0s !important;
       transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
     }
@@ -77,7 +79,7 @@
   }
 
   .btn {
-    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-semibold transition-colors;
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-semibold transition active:scale-95;
   }
   .btn-brand {
     @apply btn bg-brand text-white hover:bg-brand/90;
@@ -104,6 +106,59 @@
     @apply font-semibold text-brand-text underline decoration-2 underline-offset-4 hover:decoration-mustard;
   }
 
+  /* Single rail for the little train to run on */
+  .rail {
+    background: linear-gradient(rgb(var(--muted) / 0.6), rgb(var(--muted) / 0.6)) 0 100% / 100% 2px no-repeat;
+  }
+
+  /* ---- Motion ---- */
+  .pop {
+    animation: pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .slide-up {
+    animation: slide-up 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .hero-zoom {
+    animation: hero-zoom 7s ease-out both;
+  }
+  .train-arrive {
+    animation: train-arrive 1.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .stagger > * {
+    animation: rise-in 0.5s ease-out both;
+  }
+  .stagger > :nth-child(2) {
+    animation-delay: 0.07s;
+  }
+  .stagger > :nth-child(3) {
+    animation-delay: 0.14s;
+  }
+  .stagger > :nth-child(4) {
+    animation-delay: 0.21s;
+  }
+  .stagger > :nth-child(5) {
+    animation-delay: 0.28s;
+  }
+
+  /* Sections ease in as they scroll into view. Browsers without scroll-driven
+     animations skip this and simply show the content. */
+  @supports (animation-timeline: view()) {
+    @media screen and (prefers-reduced-motion: no-preference) {
+      .reveal {
+        animation: rise-in linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 60%;
+      }
+    }
+  }
+
+  dialog[open] {
+    animation: sheet-in 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  dialog[open]::backdrop {
+    animation: fade-in 0.25s ease-out;
+  }
+
   .no-scrollbar {
     scrollbar-width: none;
   }
@@ -128,6 +183,58 @@
     mask: radial-gradient(circle 5px at 0 50%, transparent 96%, #000) 0 0 / 51% 100% no-repeat,
       radial-gradient(circle 5px at 100% 50%, transparent 96%, #000) 100% 0 / 51% 100% no-repeat;
   }
+}
+
+@keyframes pop {
+  from {
+    scale: 0.8;
+  }
+}
+@keyframes slide-up {
+  from {
+    translate: 0 150%;
+  }
+}
+@keyframes sheet-in {
+  from {
+    translate: 0 40%;
+    opacity: 0;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes hero-zoom {
+  from {
+    scale: 1.12;
+  }
+}
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    translate: 0 28px;
+  }
+}
+@keyframes train-arrive {
+  from {
+    translate: -60vw 0;
+  }
+}
+
+/* Page changes cross-fade while the header and action bar stay put */
+.app-header {
+  view-transition-name: app-header;
+}
+.app-actions {
+  view-transition-name: app-actions;
+}
+::view-transition-old(root) {
+  animation: 0.15s ease-out both reverse fade-in;
+}
+::view-transition-new(root) {
+  animation: 0.3s ease-out both rise-in;
 }
 
 @media print {

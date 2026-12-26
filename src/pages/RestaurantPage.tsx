@@ -2,6 +2,7 @@ import React from 'react';
 import { MessageCircle, Printer } from 'lucide-react';
 import { NarrowGaugeRestaurantLogo } from '../components/Logos';
 import { MenuGroup, MenuList } from '../components/MenuList';
+import { ShareButton } from '../components/ShareButton';
 import { OpenStatus } from '../components/ui';
 import { ALL_MENU_ITEMS } from '../data/brandData';
 
@@ -23,13 +24,15 @@ export const RestaurantPage: React.FC<{ onBook: () => void }> = ({ onBook }) => 
           <NarrowGaugeRestaurantLogo />
         </div>
         <h1 className="text-4xl font-extrabold sm:text-5xl">Restaurant menu</h1>
+        <p className="no-print mt-2 text-lg text-muted">Tap Add, then send your order on WhatsApp.</p>
         <OpenStatus className="no-print mt-3" />
       </div>
-      <div className="no-print flex flex-wrap gap-3">
-        <button type="button" onClick={onBook} className="btn-leaf">
-          <MessageCircle className="h-5 w-5" /> Book on WhatsApp
+      <div className="no-print grid w-full grid-cols-2 gap-3 sm:flex sm:w-auto">
+        <button type="button" onClick={onBook} className="btn-leaf max-sm:px-3">
+          <MessageCircle className="h-5 w-5" /> Book a table
         </button>
-        <button type="button" onClick={() => window.print()} className="btn-outline">
+        <ShareButton label="Share menu" text="Look at the Narrow Gauge menu:" />
+        <button type="button" onClick={() => window.print()} className="btn-outline hidden md:inline-flex">
           <Printer className="h-5 w-5" /> Print menu
         </button>
       </div>

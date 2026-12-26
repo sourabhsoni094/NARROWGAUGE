@@ -1,8 +1,9 @@
 import React, { useId, useState } from 'react';
-import { CheckCircle, MessageCircle, Phone } from 'lucide-react';
+import { MessageCircle, Phone } from 'lucide-react';
 import { ExperienceId } from '../types';
-import { composeMessage, formatDate, openWhatsApp, todayISO, whatsAppUrl } from '../utils/whatsapp';
-import { externalLink, telHref } from './ui';
+import { composeMessage, formatDate, openWhatsApp, todayISO } from '../utils/whatsapp';
+import { SentPanel } from './SentPanel';
+import { telHref } from './ui';
 
 const PLACES: { id: ExperienceId; label: string }[] = [
   { id: 'restaurant', label: 'Restaurant' },
@@ -83,22 +84,16 @@ export const BookingForm: React.FC<BookingFormProps> = ({ initialPlace = 'restau
 
   if (sent) {
     return (
-      <div role="status" className="py-4 text-center">
-        <CheckCircle className="mx-auto h-14 w-14 text-green-600" aria-hidden="true" />
-        <h3 className="mt-4 text-2xl">One last step: press Send</h3>
-        <p className="mx-auto mt-2 max-w-sm text-muted">
-          Thanks, {form.name}. Your details are ready in WhatsApp. Press Send there.{' '}
-          {isCatering ? 'Our team will reply in the chat.' : 'Your table is booked once we reply to confirm.'}
-        </p>
-        <div className="mt-6 flex flex-wrap justify-center gap-3">
-          <a href={whatsAppUrl(message)} {...externalLink} className="btn-leaf">
-            <MessageCircle className="h-5 w-5" /> Open WhatsApp again
-          </a>
-          <button type="button" onClick={() => setSent(false)} className="btn-outline">
-            Edit details
-          </button>
-        </div>
-      </div>
+      <SentPanel
+        message={message}
+        text={`Thanks, ${form.name}. Your details are ready in WhatsApp. Press Send there. ${
+          isCatering ? 'Our team will reply in the chat.' : 'Your table is booked once we reply to confirm.'
+        }`}
+      >
+        <button type="button" onClick={() => setSent(false)} className="btn-outline">
+          Edit details
+        </button>
+      </SentPanel>
     );
   }
 
@@ -148,6 +143,26 @@ export const BookingForm: React.FC<BookingFormProps> = ({ initialPlace = 'restau
         <div>
           {label('date', isCatering ? 'Event date' : 'Date')}
           <input {...bind('date')} type="date" required min={todayISO()} />
+          {!isCatering && (
+            <div className="mt-2 flex gap-2">
+              {['Today', 'Tomorrow'].map((day, daysAhead) => {
+                const date = todayISO(daysAhead);
+                return (
+                  <button
+                    key={day}
+                    type="button"
+                    aria-pressed={form.date === date}
+                    onClick={() => setForm((prev) => ({ ...prev, date }))}
+                    className={`min-h-[44px] flex-1 rounded-full px-4 font-semibold transition active:scale-95 ${
+                      form.date === date ? 'bg-brand text-white' : 'bg-sunk'
+                    }`}
+                  >
+                    {day}
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </div>
         {isCatering ? (
           <div>

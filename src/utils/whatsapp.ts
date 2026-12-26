@@ -17,9 +17,10 @@ export const composeMessage = (intro: string, details: [label: string, value: st
       .map(([label, value]) => `${label}: ${value.trim()}`),
   ].join('\n');
 
-/** Today in the visitor's own timezone as YYYY-MM-DD, for <input type="date" min>. */
-export const todayISO = (): string => {
+/** Today (plus some days) in the visitor's own timezone as YYYY-MM-DD, for <input type="date">. */
+export const todayISO = (daysAhead = 0): string => {
   const now = new Date();
+  now.setDate(now.getDate() + daysAhead);
   const month = String(now.getMonth() + 1).padStart(2, '0');
   const day = String(now.getDate()).padStart(2, '0');
   return `${now.getFullYear()}-${month}-${day}`;

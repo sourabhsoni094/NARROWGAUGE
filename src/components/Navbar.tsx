@@ -3,6 +3,7 @@ import { Menu, MessageCircle, Phone, X } from 'lucide-react';
 import { hrefFor, NAV_ITEMS, PageRoute } from '../utils/routes';
 import { ParentBrandLogo } from './Logos';
 import { ThemeToggle } from './ThemeToggle';
+import { ScrollTrain } from './Train';
 import { OpenStatus, telHref } from './ui';
 
 interface NavbarProps {
@@ -23,8 +24,8 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onBook }) => {
   const close = () => setMenuOpen(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-canvas">
-      <div className="wrap flex h-16 items-center justify-between gap-3">
+    <header className="app-header sticky top-0 z-40 bg-canvas">
+      <div className="wrap flex h-14 items-center justify-between gap-3">
         <a href={hrefFor('home')} onClick={close} aria-label="Narrow Gauge home">
           <ParentBrandLogo />
         </a>
@@ -62,10 +63,12 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onBook }) => {
         </div>
       </div>
 
+      <ScrollTrain />
+
       {menuOpen && (
         <div
           id="mobile-menu"
-          className="absolute inset-x-0 top-full h-[calc(100dvh-4rem)] overflow-y-auto bg-canvas lg:hidden"
+          className="absolute inset-x-0 top-full h-[calc(100dvh-4.5rem)] overflow-y-auto bg-canvas lg:hidden"
         >
           <div className="wrap flex min-h-full flex-col gap-6 pb-24 pt-4">
             <nav aria-label="Mobile">

@@ -59,6 +59,10 @@ The website uses hash-based client-side routing with browser history synchroniza
 
 Photos live in `public/photos`. Save your own picture over the same file name (WebP, about 1200px wide) and it appears everywhere that photo is used. To give another menu item a photo, add its id to `DISH_PHOTOS` in `src/data/photos.ts`.
 
+### Orders and motion
+
+Visitors add dishes to an order (`OrderContext.tsx`, `Order.tsx`), saved on their phone until they send it on WhatsApp. No payment is taken. Animations are in `src/index.css` and are switched off for visitors who prefer reduced motion.
+
 ### Bookings
 
 All forms open WhatsApp with the details filled in. The number is `contact.whatsapp` in `src/data/brandData.ts` (digits only, with country code).

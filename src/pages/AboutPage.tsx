@@ -48,7 +48,7 @@ export const AboutPage: React.FC = () => (
         <SectionHeading title="What we care about" />
         <ul className="grid gap-4 md:grid-cols-3">
           {VALUES.map((value) => (
-            <li key={value.title} className="card p-6">
+            <li key={value.title} className="reveal card p-6">
               <h3 className="text-xl">{value.title}</h3>
               <p className="mt-2 text-muted">{value.text}</p>
             </li>
@@ -61,7 +61,7 @@ export const AboutPage: React.FC = () => (
       <SectionHeading title="Our three places" />
       <div className="grid gap-4 md:grid-cols-3">
         {PLACES.map(({ page, name, Logo }) => (
-          <a key={page} href={hrefFor(page)} className="card group flex flex-col items-start gap-4 p-6 hover:shadow-xl">
+          <a key={page} href={hrefFor(page)} className="reveal card group flex flex-col items-start gap-4 p-6 hover:shadow-xl">
             <Logo />
             <span className="flex w-full items-center justify-between gap-2 font-display text-xl font-bold">
               {name}

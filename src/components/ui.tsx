@@ -13,7 +13,10 @@ export const OpenStatus: React.FC<{ className?: string }> = ({ className = '' })
   const open = useIsOpen();
   return (
     <span className={`inline-flex items-center gap-2 text-sm font-semibold ${className}`}>
-      <span className={`h-2.5 w-2.5 rounded-full ${open ? 'bg-green-500' : 'bg-red-500'}`} aria-hidden="true" />
+      <span className="relative flex h-2.5 w-2.5" aria-hidden="true">
+        {open && <span className="absolute inset-0 animate-ping rounded-full bg-green-500 [animation-iteration-count:3]" />}
+        <span className={`relative h-2.5 w-2.5 rounded-full ${open ? 'bg-green-500' : 'bg-red-500'}`} />
+      </span>
       {open ? 'Open now · till 10:45 PM' : 'Closed now · opens 11:00 AM'}
     </span>
   );
@@ -42,7 +45,7 @@ export const SectionHeading: React.FC<{ title: string; text?: string; children?:
   text,
   children,
 }) => (
-  <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+  <div className="reveal mb-8 flex flex-wrap items-end justify-between gap-4">
     <div className="max-w-2xl">
       <h2 className="text-3xl sm:text-4xl">{title}</h2>
       {text && <p className="mt-2 text-muted">{text}</p>}
@@ -58,8 +61,9 @@ interface DialogProps {
   children: React.ReactNode;
 }
 
-/** Native modal dialog: the browser handles focus trapping, Escape and restoring focus. */
-export const Dialog: React.FC<DialogProps> = ({ label, onClose, className = 'max-w-xl', children }) => {
+/** Bottom sheet on phones, centred dialog on larger screens.
+ * Native modal dialog: the browser handles focus trapping, Escape and restoring focus. */
+export const Dialog: React.FC<DialogProps> = ({ label, onClose, className = 'sm:max-w-xl', children }) => {
   const ref = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -79,7 +83,7 @@ export const Dialog: React.FC<DialogProps> = ({ label, onClose, className = 'max
       onClick={(e) => {
         if (e.target === ref.current) onClose();
       }}
-      className={`m-auto max-h-[92dvh] w-[calc(100%-1.5rem)] overflow-y-auto rounded-3xl bg-canvas p-0 text-ink shadow-2xl backdrop:bg-black/70 ${className}`}
+      className={`mx-auto mb-0 mt-auto max-h-[92dvh] w-full max-w-none overflow-y-auto overscroll-contain rounded-t-3xl bg-canvas p-0 pb-[env(safe-area-inset-bottom)] sm:my-auto sm:rounded-3xl text-ink shadow-2xl backdrop:bg-black/70 ${className}`}
     >
       <div className="relative">
         <button

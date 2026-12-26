@@ -5,7 +5,6 @@ import { MenuGroup, MenuList } from '../components/MenuList';
 import { externalLink, OpenStatus } from '../components/ui';
 import { BRAND_INFO, CAFE_BITES, OFFICIAL_BEVERAGES_MENU } from '../data/brandData';
 import { PHOTOS } from '../data/photos';
-import { whatsAppUrl } from '../utils/whatsapp';
 
 const ITEMS = [...OFFICIAL_BEVERAGES_MENU, ...CAFE_BITES];
 
@@ -25,17 +24,11 @@ export const CafePage: React.FC<{ onBook: () => void }> = ({ onBook }) => (
             <UknowCafeLogo />
           </div>
           <h1 className="text-4xl font-extrabold sm:text-6xl">Shakes, coffee and good company.</h1>
+          <p className="mt-3 text-lg text-white/90">Tap Add below, then send your order on WhatsApp.</p>
           <OpenStatus className="mt-4" />
           <div className="mt-6 flex flex-wrap gap-3">
-            <a
-              href={whatsAppUrl('Hello Uknow Café, I would like to place an order.')}
-              {...externalLink}
-              className="btn bg-white text-[#2B1B14] hover:bg-white/90"
-            >
-              <MessageCircle className="h-5 w-5" /> Order on WhatsApp
-            </a>
-            <button type="button" onClick={onBook} className="btn border-2 border-white/60 hover:border-white">
-              Book a table
+            <button type="button" onClick={onBook} className="btn bg-white text-[#2B1B14] hover:bg-white/90">
+              <MessageCircle className="h-5 w-5" /> Book a table
             </button>
           </div>
         </div>

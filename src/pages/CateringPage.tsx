@@ -60,7 +60,7 @@ export const CateringPage: React.FC = () => (
         <SectionHeading title="Events we cater" />
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {EVENTS.map(({ icon: Icon, name, text }) => (
-            <li key={name} className="card p-6">
+            <li key={name} className="reveal card p-6">
               <Icon className="h-8 w-8 text-brand-text" aria-hidden="true" />
               <h3 className="mt-4 text-xl">{name}</h3>
               <p className="mt-1 text-muted">{text}</p>
@@ -74,7 +74,7 @@ export const CateringPage: React.FC = () => (
       <SectionHeading title="How it works" />
       <ol className="grid gap-8 md:grid-cols-3">
         {STEPS.map((step, index) => (
-          <li key={step.title} className="flex gap-4">
+          <li key={step.title} className="reveal flex gap-4">
             <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand font-display text-xl font-extrabold text-white">
               {index + 1}
             </span>
@@ -87,7 +87,7 @@ export const CateringPage: React.FC = () => (
       </ol>
     </section>
 
-    <section id="enquiry" className="wrap scroll-mt-20">
+    <section id="enquiry" className="wrap scroll-mt-24">
       <div className="card grid gap-8 p-5 sm:p-10 md:grid-cols-[1fr_1.4fr]">
         <div>
           <h2 className="text-3xl">Plan your event</h2>
